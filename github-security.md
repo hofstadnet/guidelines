@@ -31,6 +31,11 @@
 
 - [ ] Actions er låst til commit-SHA, med versjonen i en kommentar.
 - [ ] `permissions: contents: read` på toppnivå. Jobber som trenger mer, ber om det selv.
+- [ ] Ingen `pull_request_target`. Hendelsen kjører med secrets og skrivetilgang også for PR-er fra forks, og GitHub
+      blokkerer den i offentlige repoer som standard. Jobber som trenger skrivetilgang i PR-er, bruker `pull_request` og
+      ber om tilgangen med `permissions`. Med `pull_request` får PR-er fra forks bare lesetilgang og ingen secrets. Et
+      repo som likevel trenger `pull_request_target`, har et beslutningsnotat, og i offentlige repoer en Actions-policy
+      som tillater hendelsen.
 - [ ] `actions/checkout` har `persist-credentials: false`. Jobber som må pushe selv, er unntatt, og unntaket er
       beskrevet i repoet.
 - [ ] Verdier fra hendelser (titler, branch-navn, kommentarer) brukes via `env`, aldri direkte i `run`.
@@ -62,12 +67,16 @@ Dependabot-oppdateringer merges automatisk når alle kriteriene er oppfylt:
 
 - [ ] Sikkerhetsoppdateringer fra Dependabot følger de samme kriteriene, men venter ikke på `cooldown`.
 - [ ] Arbeidsflyten slår på automatisk merge (`gh pr merge --auto`). Regelsettet avgjør når PR-en merges.
+- [ ] Arbeidsflyten kjører på `pull_request` (se [Arbeidsflyter](#arbeidsflyter)), bare for PR-er fra Dependabot, og
+      sjekker ikke ut koden. Kjøringer fra Dependabot får et token med bare lesetilgang, og jobben ber om det den
+      trenger med `permissions` (`contents: write` og `pull-requests: write` når den bruker `GITHUB_TOKEN`).
+- [ ] Arbeidsflyten kjører versjonen i PR-en, så en Dependabot-PR som oppdaterer en action i arbeidsflyten, kjører den
+      nye versjonen med jobbens tilganger. Låsing til commit-SHA og `cooldown` begrenser risikoen.
 - [ ] I repoer som publiserer ved push til `main`, slås automatisk merge på med et token fra en GitHub-app. En merge
-      med `GITHUB_TOKEN` starter ikke andre arbeidsflyter, så endringen ville ikke blitt publisert. Nøkkelen ligger i
-      et miljø som bare tillater `main`, ikke som Dependabot-secret: med `pull_request_target` får jobben de vanlige
-      secretene, ikke Dependabot-secretene.
-- [ ] Arbeidsflyten bruker `pull_request_target` og sjekker ikke ut koden, så den alltid kjører versjonen fra `main`
-      og aldri kode fra PR-en.
+      med `GITHUB_TOKEN` starter ikke andre arbeidsflyter, så endringen ville ikke blitt publisert. Nøkkelen ligger
+      som Dependabot-secret: kjøringer fra Dependabot får bare Dependabot-secretene, og et miljø som bare tillater
+      `main`, slipper ikke til jobber på `pull_request`, der refen er `refs/pull/<nummer>/merge`. Appen er installert
+      bare på repoet, fordi nøkkelen er tilgjengelig for versjonen av arbeidsflyten i PR-en.
 
 ## Hemmeligheter
 
