@@ -14,6 +14,7 @@ uten navn på bestemte organisasjoner, domener eller tjenester, slik at de kan b
 | [operations.md](operations.md) | Drift som kode: innstillinger, ukentlig kontroll, sertifikater, utløpsdatoer og gjenoppbygging |
 | [infrastructure.md](infrastructure.md) | Infrastruktur som kode med OpenTofu, med Cloudflare som eksempel |
 | [accessibility-ux.md](accessibility-ux.md) | Tilgjengelighet, visning, ytelse og visuelle tester |
+| [task-review.md](task-review.md) | Vurdering av nye oppgaver fra flere perspektiver, fram til en anbefaling |
 | [coding-agents.md](coding-agents.md) | Oppsett for kodeagenter: `AGENTS.md`, `CLAUDE.md` og lokale retningslinjer |
 
 ## Ta i bruk i et repo

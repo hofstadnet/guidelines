@@ -18,6 +18,7 @@ Instruksjoner for kodeagenter og andre som jobber i repoet. Beskrivelsen av pros
 
 - Følg de felles retningslinjene i https://github.com/<org>/guidelines, og reglene for dette repoet i
   [docs/guidelines/](docs/guidelines/README.md) hvis de finnes.
+- Nye oppgaver vurderes fra flere perspektiver før de bygges, etter `task-review.md` i de felles retningslinjene.
 - Alle endringer går via pull request med grønne sjekker. Ikke push til `main`.
 - Oppdater dokumentasjonen i samme pull request som endringen.
 - Ingen hemmeligheter, tokens eller private opplysninger i repoet.

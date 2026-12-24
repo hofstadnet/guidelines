@@ -15,7 +15,11 @@ Mal: [templates/AGENTS.md](templates/AGENTS.md).
 - `AGENTS.md` holdes kort: hva repoet er, de viktigste kommandoene og reglene som alltid gjelder. Detaljer står i
   retningslinjene den lenker til.
 - Kunnskap legges ikke i verktøyspesifikke mapper (for eksempel `.claude/`, `.cursor/`). Slike mapper er lokale og
-  står i `.gitignore`.
+  står i `.gitignore`. Unntaket er en skill som deles i repoet (for eksempel `.claude/skills/<navn>/SKILL.md`): en
+  framgangsmåte i vanlig Markdown som `AGENTS.md` lenker til, så alle verktøy kan lese den. Den lenker til
+  retningslinjene i stedet for å gjenta dem.
+- Nye oppgaver vurderes etter [task-review.md](task-review.md) før de bygges. Repoer med egne mål eller faste
+  avgjørelser har dem i en slik skill eller i `docs/guidelines/`.
 - Ingen andre filer i repoet bør hete `agents.md` med små bokstaver. Filsystemer som ikke skiller mellom store og små
   bokstaver (Windows, macOS), blander dem sammen med `AGENTS.md`.
 - Agenter følger de samme reglene som mennesker: pull request, grønne sjekker, ingen hemmeligheter, og dokumentasjon
