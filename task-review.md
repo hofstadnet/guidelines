@@ -19,6 +19,10 @@ Risikoen avgjør, ikke bare størrelsen.
       til problemet det skal løse.
 - [ ] Påstanden er kontrollert mot koden, loggene eller tjenesten slik den er. Et funn som ikke kan gjenskapes, er en
       hypotese og merkes slik.
+- [ ] Det dokumentasjonen sier om drift, er sammenlignet med det som faktisk skjer (tidspunktene for kjøringer, loggen fra
+      bygget, svaret fra tjenesten). En innstilling som ser riktig ut i koden, kan være uten virkning.
+- [ ] Målet er det som står i repoet. Er det uklart eller nytt, bekreftes det med eieren før oppgaver prioriteres etter
+      det.
 - [ ] Åpne issues, pull requests, tidligere gjennomganger og beslutningsnotater er sjekket. Er oppgaven løst, avvist
       eller utsatt før, må det være noe nytt for å ta den opp igjen.
 - [ ] Det er klart hvilket repo oppgaven hører hjemme i. Rører den flere, står rekkefølgen.
@@ -85,6 +89,9 @@ Prioriteten følger av konsekvens og innsats:
 
 Innsats er S (under en dag), M (noen dager) eller L (en uke eller mer). Ved lik prioritet går det som låser opp andre
 oppgaver først, deretter det med minst innsats. En L deles i steg som hver gir verdi alene.
+
+Vurderes flere funn samlet, slås de som har samme årsak sammen til én oppgave, og hver oppgave får én ansvarlig. Et
+funn som godtas uten tiltak, står med grunnen, så det ikke meldes på nytt.
 
 ## 5. Gjennomfør og lær
 
