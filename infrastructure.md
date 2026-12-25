@@ -21,6 +21,11 @@ infra/
 - **State** ligger i en privat bøtte hos leverandøren (for eksempel R2), med låsing (`use_lockfile`) og kryptering
   i OpenTofu (`encryption` med `pbkdf2` og `aes_gcm`, `enforced = true`). State legges aldri i git.
 - **Ingen hemmeligheter i koden.** Tokens og passfrase kommer fra secrets via miljøvariabler.
+- **Adressen og kontoen står som variabler.** Domenet, konto-id-en, Access-teamet og id-en til innloggingen står som
+  repovariabler (eller i `terraform.tfvars` for infrastrukturen), ikke i koden. Arbeidsflyten setter dem inn før
+  publiseringen. I koden, testene og eksemplene står en adresse på `example.invalid`. Da kan samme kode settes opp
+  for en annen adresse, og en sjekk kan stoppe ukjente adresser i repoet. Repoer som har adressen i koden fra før,
+  flyttes over når de likevel endres.
 - **Nøkler lages manuelt.** Koden skal ikke kunne lage sine egne tokens, fordi et token som kan lage tokens, gir
   nesten full tilgang. Tokens for OpenTofu har minst mulig tilgang, er knyttet til én sone der det går, og har
   utløpsdato.
