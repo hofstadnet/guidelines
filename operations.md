@@ -22,7 +22,6 @@ oppskriften for å bygge alt opp på nytt ligger i ett driftsrepo (for eksempel 
 | `scripts/apply-settings.mjs` | Viser planen og setter innstillingene fra `github.json` |
 | `.github/workflows/audit.yml` | Kontrollerer hver uke at GitHub følger `github.json` |
 | `certificates.json`, `.github/workflows/certificate-check.yml` | Kontrollerer sertifikatene for domenene |
-| `expiry.json`, `.github/workflows/expiry.yml` | Varsler før tokens, nøkler og domener utløper |
 | `infra/` | Infrastruktur for domenene, etter [infrastructure.md](infrastructure.md) |
 | `docs/rebuild.md` | Rekkefølgen for å bygge alt opp på nytt |
 
@@ -79,14 +78,15 @@ Endringer gjøres slik:
 
 ## Utløpsdatoer
 
-- [ ] En fil (for eksempel `expiry.json`) lister alt som utløper: tokens, nøkler og domener. For hvert element står
-      navnet, hvor det brukes, hvordan det fornyes og utløpsdatoen, aldri verdien. Det som ikke utløper, har `null`
-      og en merknad.
-- [ ] En planlagt arbeidsflyt lager hver uke én issue per element som utløper snart (for eksempel innen 45 dager, og
-      90 for domener) eller har utløpt. Issuen lukkes av seg selv når datoen er flyttet fram i fila.
-- [ ] En sjekk kontrollerer at fila er gyldig. Er sjekken påkrevd, kjører den på alle pull requests, så pull requests
-      som ikke endrer fila (for eksempel fra Dependabot), ikke blir stående.
-- [ ] Når noe er fornyet, settes den nye datoen i fila i en pull request.
+- [ ] Én liste har alt som utløper: tokens, nøkler og domener. For hvert element står navnet, hvor det brukes, hvordan
+      det fornyes og utløpsdatoen, aldri verdien. Det som ikke utløper, står uten dato og med en merknad.
+- [ ] Lista ligger der bare eieren ser den: i et privat repo, eller i databasen til en tjeneste bak innlogging. Er
+      driftsrepoet offentlig, ligger den ikke der, fordi den viser hvilke tokens som finnes og hvor de brukes.
+- [ ] En planlagt jobb varsler eieren privat (for eksempel e-post, eller issues i et privat repo) når noe utløper snart
+      (for eksempel innen 45 dager, og 90 for domener) eller har utløpt. Samme element varsles høyst én gang i uka,
+      til datoen er flyttet fram.
+- [ ] Varslet kan prøves (et testvarsel), og lista kan lastes ned som fil.
+- [ ] Når noe er fornyet, settes den nye datoen i lista. Da stopper varslet.
 
 ## Gjenoppbygging
 
