@@ -36,6 +36,10 @@ verktøy uten ny kode. Lagringen er et eget valg i hvert repo og står som en be
 ## Sporing
 
 - [ ] Sporing mellom egne tjenester bruker [W3C Trace Context](https://www.w3.org/TR/trace-context/) (`traceparent`).
+- [ ] Nettleseren sender en ny, tilfeldig `traceparent` på hvert kall til API-et, så brukerens opplevelse kan følges
+      gjennom tjenestene. ID-en følger handlingen, ikke personen: den lagres ikke i nettleseren og kobles aldri til
+      bruker, IP eller nettleserinfo.
+- [ ] Ved feil viser siden en kort feilkode (de første tegnene av trace-id-en), som driften kan slå opp i loggene.
 - [ ] Sporingen slås bare på når plattformen kan holde IP, nettleserinfo og spørrestrenger utenfor, eller når den
       bare gjelder kall der det ikke finnes slike data. Ellers står den av, og grunnen står i beslutningen.
 - [ ] Utvalg (sampling) settes så volumet holder seg innenfor det planen har med.
