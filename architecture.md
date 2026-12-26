@@ -14,6 +14,13 @@ Regler for hvordan løsninger settes sammen, og hvordan arkitekturen holdes besk
 - **Personvern som standard.** Ingen sporing, informasjonskapsler eller personopplysninger uten at det er nødvendig og
   beskrevet.
 - **Fungerer uten JavaScript.** Kjernen er HTML. Skript forbedrer, men er ikke påkrevd.
+- **Én eier per funksjon.** Hver funksjon finnes ett sted. En tjeneste som eier data eller en kilde (for eksempel vær,
+  innlogging eller et register), er den eneste som henter, lagrer og regner på dem. Andre spør den over et smalt
+  grensesnitt (RPC eller API) i stedet for å lage sin egen kopi. Kode som må kjøre i hver tjeneste (sjekk av
+  innlogging, tema, toppfelt, målinger av drift), ligger i én felles pakke eller mal og kopieres ikke for hånd.
+- **Egen tjeneste bare når den lønner seg.** En funksjon skilles ut når flere bruker den, når den har egne data eller
+  egen takt, eller når en feil i den ikke skal kunne stoppe resten. Små hjelpere og det bare én bruker, blir der de
+  er. Hver ny tjeneste koster drift, tokens, publisering og en binding som kan feile.
 - **Utskiftbare deler.** Tjenester bak egne grensesnitt (for eksempel et eget endepunkt foran en ekstern API), så en
   leverandør kan byttes uten å endre resten.
 
@@ -38,6 +45,8 @@ Gå gjennom punktene ved endringer som legger til, fjerner eller bytter en kompo
 dataflyt.
 
 - [ ] Endringen følger prinsippene over, eller avviket er begrunnet i beslutningene.
+- [ ] Funksjonen finnes ikke fra før i en annen tjeneste eller et annet repo. Gjør den det, brukes den, eller
+      flyttes den dit den hører hjemme.
 - [ ] `docs/architecture.md` er oppdatert: oversikt, dataflyt, komponenter og eventuelt ny beslutning.
 - [ ] Nye tjenester og tredjeparter er beskrevet i sikkerhetsdokumentasjonen og personvernerklæringen.
 - [ ] Nye endepunkter følger [web-security.md](web-security.md).
