@@ -12,6 +12,7 @@ uten navn på bestemte organisasjoner, domener eller tjenester, slik at de kan b
 | [github-security.md](github-security.md) | Tilganger, regelsett, GitHub Actions, avhengigheter og hemmeligheter |
 | [web-security.md](web-security.md) | Sikkerhetshoder, CSP, Trusted Types, endepunkter, skjemaer og domener |
 | [operations.md](operations.md) | Drift som kode: innstillinger, ukentlig kontroll, sertifikater, utløpsdatoer og gjenoppbygging |
+| [observability.md](observability.md) | Logger, målinger og sporing etter OpenTelemetry, SLO og eksport |
 | [infrastructure.md](infrastructure.md) | Infrastruktur som kode med OpenTofu, med Cloudflare som eksempel |
 | [accessibility-ux.md](accessibility-ux.md) | Tilgjengelighet, visning, ytelse og visuelle tester |
 | [task-review.md](task-review.md) | Vurdering av nye oppgaver fra flere perspektiver, fram til en anbefaling |
