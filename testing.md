@@ -32,10 +32,22 @@ Hva som skal testes, hvordan, og når testene stopper en endring.
 - **Påkrevde sjekker.** Bygget (med statisk kontroll og bygg-kontroller) er påkrevd i regelsettet. Tester som tar lang
   tid, kan være ikke-påkrevde, men en rød test merges ikke.
 - **Lokalt først.** Kommandoene for å kjøre testene lokalt står i `AGENTS.md` og `README.md`.
+- **Test livsløpet, feil og tid, ikke bare visningen.** Slett og bruk en id på nytt, la et kall feile (503,
+  tidsavbrudd), send sene eller manglende data, gå uten nett, og prøv tider rundt midnatt og sommertid i lokal tid.
+  De fleste feilene som når drift, ligger her.
+- **Vent på en tilstand, ikke på tid.** En nettlesertest venter på et element eller en verdi på siden, aldri på et fast
+  antall millisekunder. Kjør en test som feiler av og til, mange ganger med bremset nettleser for å finne den.
+- **Tunge spørringer testes med like mye data som i drift.** En lasttest med oppdiktede data og en test av
+  spørreplanen stopper spørringer som leser hele tabeller, før de overbelaster databasen.
+- **Kontrollen etter publisering ser på resultatet.** Den følger videresendinger og sjekker innholdet eller
+  helsesjekken, ikke bare at forsiden svarer 200.
+- **Like funksjoner testes likt.** Det som finnes på flere sider (meny, innlogging, deling, filtre, kart), har felles
+  testtilfeller, så de ikke glir fra hverandre.
 
 ## Gjennomgang
 
 - [ ] Det nye eller endrede er dekket av tester på riktig lag.
 - [ ] Testene feiler uten endringen og passerer med den.
 - [ ] Ingen nye tester som hoppes over uten grunn, og ingen avhengighet av eksterne tjenester.
+- [ ] Feil, tomme svar og tid er prøvd, ikke bare det som virker.
 - [ ] Skjermbilder og grenser er bare endret med vilje, og endringen er forklart i pull requesten.

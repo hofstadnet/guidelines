@@ -24,5 +24,8 @@ Mal: [templates/AGENTS.md](templates/AGENTS.md).
   bokstaver (Windows, macOS), blander dem sammen med `AGENTS.md`.
 - Agenter følger de samme reglene som mennesker: pull request, grønne sjekker, ingen hemmeligheter, og dokumentasjon
   oppdatert i samme endring.
+- Det en agent lærer som neste økt trenger (oppsett for testene, fallgruver, hvordan en feil i drift ble funnet),
+  legges i repoets skill, `docs/` eller `AGENTS.md` i samme pull request som rettingen, ikke bare i agentens eget
+  minne. Det som gjelder flere repoer, legges her.
 - Agenter får ikke tilgang til produksjon utover det arbeidsflytene gir. Endringer i infrastruktur går via plan og
   godkjent apply.
