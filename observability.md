@@ -30,6 +30,8 @@ verktøy uten ny kode. Lagringen er et eget valg i hvert repo og står som en be
 - [ ] Hver tjeneste har de fire gylne signalene: svartid, trafikk, feil og metning (bruk mot grensene i planen).
 - [ ] Mål for tjenesten (SLO) med feilbudsjett står i repoet. Varsel går på det som merkes av brukerne og på hvor fort
       budsjettet brukes, ikke på hver enkelt feil.
+- [ ] Planlagte jobber meldes når de ikke har gått, ikke bare når de feiler. Planleggere kan hoppe over kjøringer uten
+      å si fra, så kontrollen ser på tiden siden siste vellykkede kjøring.
 - [ ] Kan ikke plattformen sende målinger med OTLP, samles de per dag eller time uten bruker og adresse, med navn som
       kan kobles entydig til OTel-navnene. Koblingen står i dokumentasjonen.
 
